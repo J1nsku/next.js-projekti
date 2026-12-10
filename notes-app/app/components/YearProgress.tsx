@@ -54,7 +54,7 @@ const YearProgress = () => {
 
 
                 <div className="w-full h-3 rounded-full bg-[#e9ded5] overflow-hidden border border-[#ffffff]">
-                    <div style={{ width: yearProgress + "%" }} className="h-full rounded-full bg-[#98745f]"></div>
+                    <div style={{ width: yearProgress + "%" }} className="h-full rounded-full bg-[#98745f]" />
                 </div>
 
                 <p>{yearProgress.toFixed(0) + "%"}</p>
@@ -62,7 +62,7 @@ const YearProgress = () => {
                 <p> Month </p>
 
                 <div className="w-full h-3 rounded-full bg-[#e9ded5] overflow-hidden border border-[#ffffff]">
-                    <div style={{ width: monthProgress + "%" }} className="h-full w-[55%] rounded-full bg-[#98745f]"></div>
+                    <div style={{ width: monthProgress + "%" }} className="h-full w-[55%] rounded-full bg-[#98745f]" />
                 </div>
 
                 <p>{monthProgress.toFixed(0) + "%"}</p>
@@ -70,7 +70,7 @@ const YearProgress = () => {
                 <p>Week</p>
 
                 <div className="w-full h-3 rounded-full bg-[#e9ded5] overflow-hidden border border-[#ffffff]">
-                    <div style={{ width: weekProgress + "%" }} className="h-full w-[49%] rounded-full bg-[#98745f]"></div>
+                    <div style={{ width: weekProgress + "%" }} className="h-full w-[49%] rounded-full bg-[#98745f]" />
                 </div>
 
                 <p>{weekProgress.toFixed(0) + "%"}</p>
@@ -78,7 +78,7 @@ const YearProgress = () => {
                 <p>Day</p>
 
                 <div className="w-full h-3 rounded-full bg-[#e9ded5] overflow-hidden border border-[#ffffff]">
-                    <div style={{ width: dayProgress + "%" }} className="h-full w-[40%] rounded-full bg-[#98745f]"></div>
+                    <div style={{ width: dayProgress + "%" }} className="h-full w-[40%] rounded-full bg-[#98745f]" />
                 </div>
 
                 <p>{dayProgress.toFixed(0) + "%"}</p>

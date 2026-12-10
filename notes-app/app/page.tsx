@@ -1,12 +1,12 @@
 import { Suspense } from "react"
-import HomeContent from "./HomeContent"
+import HomeData from "./HomeData"
 
 export default async function Home() {
 
   return (
     <div>
       <Suspense fallback={<LoadingPage />}>
-        <HomeContent />
+        <HomeData />
       </Suspense>
     </div>
   )

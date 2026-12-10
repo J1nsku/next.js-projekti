@@ -15,16 +15,16 @@ export default function Navbar() {
                 {" | "}
                 {status === "unauthenticated" && (
                     <nav>
-                        <Link href="/login" className="cursor-pointer hover:bg-[#b08772] items-center justify-center px-4 py-1 mb-4 text-2sm text-white bg-[#9c745f] rounded-xl">Login</Link>
+                        <Link href="/login" className="cursor-pointer hover:bg-[#b08772] items-center justify-center px-4 py-1 text-2sm text-white bg-[#9c745f] rounded-xl">Login</Link>
                         {" | "}
-                        <Link href="/register" className="cursor-pointer hover:bg-[#b08772] items-center justify-center px-4 py-1 mb-4 text-2sm text-white bg-[#9c745f] rounded-xl">Register</Link>
+                        <Link href="/register" className="cursor-pointer hover:bg-[#b08772] items-center justify-center px-4 py-1 text-2sm text-white bg-[#9c745f] rounded-xl">Register</Link>
                     </nav>
                 )}
 
 
                 {status === "authenticated" && (
                     <button
-                        className="cursor-pointer hover:bg-[#b08772] items-center justify-center px-4 py-1 mb-4 text-2sm text-white bg-[#9c745f] rounded-xl"
+                        className="cursor-pointer hover:bg-[#b08772] items-center justify-center px-4 py-1 text-2sm text-white bg-[#9c745f] rounded-xl"
                         onClick={() => signOut()}>
                         Logout
                     </button>

@@ -1,13 +1,15 @@
-import { connection } from "next/server";
+"use client";
 
-import { getGoals } from "./services/goals";
+import { useState } from "react";
+
+import { Goal } from "./services/goals";
+import { Bucket } from "./services/buckets";
 import GoalList from "./components/GoalList";
 import QuickActions from "./components/QuickActions";
 import MotivationCard from "./components/MotivationCard";
 import YearProgress from "./components/YearProgress";
 import LifeStats from "./components/LifeStats";
 import TopPriorities from "./components/TopPriorities";
-import { getBuckets } from "./services/buckets";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/auth";
 import { redirect } from "next/navigation";
@@ -15,26 +17,27 @@ import TopPriorityButton from "./TopPriorityButton";
 import CompletedButton from "./CompletedButton";
 import InspirationCard from "./components/InspirationCard";
 import NewGoalButton from "./components/NewGoalButton";
-import { useState } from "react";
 
-export default async function HomeContent() {
-    await connection()
-
-    const session = await getServerSession(authOptions);
-
+export default function HomeContent({
+    goals,
+    buckets,
+}: {
+    goals: Goal[];
+    buckets: Bucket[];
+}) {
     // if (!session) {
     //     redirect("/login");
     // }
 
-    const buckets = await getBuckets();
-    const goals = await getGoals();
+    // const buckets = await getBuckets();
+    // const goals = await getGoals();
 
-    const [isEditing, setIsEditing] = useState(false)
-    const [editingGoalId, setEditingGoalId] = useState<number | null>(null)
-    const [editContent, setEditContent] = useState<string>("")
+    const [isEditing, setIsEditing] = useState(false);
+    const [editingGoalId, setEditingGoalId] = useState<number | null>(null);
+    const [editContent, setEditContent] = useState<string>("");
     const [editImage, setEditImage] = useState<File | null>(null);
-    const [editCategory, setEditCategory] = useState<string>("")
-    const [editTargetDate, setEditTargetDate] = useState<string>("")
+    const [editCategory, setEditCategory] = useState<string>("");
+    const [editTargetDate, setEditTargetDate] = useState<string>("");
 
     return (
         <div className="flex flex-col gap-4 w-full px-8">
