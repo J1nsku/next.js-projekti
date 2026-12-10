@@ -120,9 +120,9 @@ export default function HomeContent({
                 </div>
 
                 <div className="flex flex-col items-stretch mx-auto gap-4 w-full">
-                    <img src="/images/coffee.jpg" alt="coffee"
-                        width={250}
-                        height={250}
+                    <img src="/images/coffee.jpg" 
+                    alt="coffee"
+                    className="w-full h-[250px] object-cover"
                     />
 
                     <LifeStats goals={goals} />
