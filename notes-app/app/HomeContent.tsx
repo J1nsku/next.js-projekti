@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 import { Goal } from "./services/goals";
 import { Bucket } from "./services/buckets";
@@ -31,6 +32,7 @@ export default function HomeContent({
 
     // const buckets = await getBuckets();
     // const goals = await getGoals();
+    const router = useRouter();
 
     const [isEditing, setIsEditing] = useState(false);
     const [editingGoalId, setEditingGoalId] = useState<number | null>(null);
@@ -67,9 +69,8 @@ export default function HomeContent({
 
                             {goals.map((goal) => (
                                 <div key={goal.id} className="flex flex-col border border-[#D9D9D9] rounded-lg bg-[#ffffff]"
-                                    onClick={() => { setIsEditing(true); setEditingGoalId(goal.id) }}
                                 >
-                                    {isEditing && editingGoalId === goal.id ? (
+                                    {/* {isEditing && editingGoalId === goal.id ? (
                                         <div>
                                             <form>
                                                 <input value={editContent} onChange={(e) => setEditContent(e.target.value)} />
@@ -84,7 +85,7 @@ export default function HomeContent({
                                             className="flex flex-col border border-[#D9D9D9] rounded-lg bg-[#ffffff]"
                                         >
                                         </div>
-                                    )}
+                                    )} */}
 
                                     <div className="relative h-[130px] overflow-hidden"
                                     >
@@ -131,3 +132,5 @@ export default function HomeContent({
         </div>
     )
 }
+
+//   onClick={() => { setIsEditing(true); setEditingGoalId(goal.id) }}

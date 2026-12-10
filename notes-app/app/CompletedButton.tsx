@@ -1,28 +1,32 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useSession } from "next-auth/react";
 import { toggleCompletedAction } from "./actions/goals";
 
 const CompletedButton = ({ id, is_completed }: { id: number, is_completed: boolean }) => {
 
+    const router = useRouter();
+
     const { data: session } = useSession()
     const [isComplete, setIsComplete] = useState(is_completed)
 
     return (
         <div>
-            <button title="Mark as completed" className={`${isComplete ? "bg-[#9c745f]" : "bg-transparent"} flex translate-y-0.5 shrink-0 aspect-square items-center justify-center text-2xl rounded-full border-1 
+            <button title="Mark as completed" className={`${is_completed ? "bg-[#9c745f]" : "bg-transparent"} flex translate-y-0.5 cursor-pointer shrink-0 aspect-square items-center justify-center text-2xl rounded-full border-1 
             border-[#9a8065] w-4 h-4"`}
                 type="button"
-                onClick={() => {
+                onClick={async () => {
                     if (session) {
-                        toggleCompletedAction(id, !is_completed)
+                        await toggleCompletedAction(id, !is_completed);
+                        router.refresh();
                     } else {
-                        setIsComplete(!isComplete)
+                        setIsComplete(!is_completed)
                     }
                 }}>
-                {isComplete ? true : false}
-                {isComplete && <span className="text-xs text-[#ffffff]">✓</span>}
+                {is_completed ? true : false}
+                {is_completed && <span className="text-xs text-[#ffffff]">✓</span>}
             </button>
         </div>
     )

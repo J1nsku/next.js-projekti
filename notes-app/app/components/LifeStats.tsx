@@ -30,7 +30,7 @@ const LifeStats = ({ goals }: { goals: Goal[] }) => {
                         onClick={() => setBucketStat(!showBucketStat)}>
                         <p>{showBucketStat ? <span className="pl-0 text-3xl">▸</span> : <span className="text-sm">▼</span>} Bucket list done</p>
 
-                        <p className="text-[#91847C]">{showBucketStat ? <span> </span> : <span> {goalCompleted / goals.length * 100}% complete </span>}</p>
+                        <p className="text-[#91847C]">{showBucketStat ? <span> </span> : <span> {(goalCompleted / goals.length * 100).toFixed(0)}% complete </span>}</p>
                     </button>
                 </div>
             </div>
