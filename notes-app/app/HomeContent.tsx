@@ -15,6 +15,7 @@ import TopPriorityButton from "./TopPriorityButton";
 import CompletedButton from "./CompletedButton";
 import InspirationCard from "./components/InspirationCard";
 import NewGoalButton from "./components/NewGoalButton";
+import { useState } from "react";
 
 export default async function HomeContent() {
     await connection()
@@ -26,8 +27,14 @@ export default async function HomeContent() {
     // }
 
     const buckets = await getBuckets();
-
     const goals = await getGoals();
+
+    const [isEditing, setIsEditing] = useState(false)
+    const [editingGoalId, setEditingGoalId] = useState<number | null>(null)
+    const [editContent, setEditContent] = useState<string>("")
+    const [editImage, setEditImage] = useState<File | null>(null);
+    const [editCategory, setEditCategory] = useState<string>("")
+    const [editTargetDate, setEditTargetDate] = useState<string>("")
 
     return (
         <div className="flex flex-col gap-4 w-full px-8">
@@ -48,19 +55,39 @@ export default async function HomeContent() {
 
                     <div className="px-5 pt-5 pb-15 items-center bg-[#efebe9] rounded-xl">
                         <div className="flex flex-row justify-between items-center gap-4">
-                        <p className="self-start px-4 py-1 w-fit mb-4 text-2sm bg-[#DED9D7] rounded-xl"> Dreams </p>
-                        <NewGoalButton buckets={buckets} />
+                            <p className="self-start px-4 py-1 w-fit mb-4 text-2sm bg-[#DED9D7] rounded-xl"> Dreams </p>
+                            <NewGoalButton buckets={buckets} />
                         </div>
 
-                        <div className="grid gap-4 sm:grid-cols-3">
-                            {goals.map(goal => (
-                                <div key={goal.id} className="flex flex-col border border-[#D9D9D9] rounded-lg bg-[#ffffff]">
-                                    <div className="relative h-[130px] overflow-hidden">
+                        <div
+                            className="grid gap-4 sm:grid-cols-3">
+
+                            {goals.map((goal) => (
+                                <div key={goal.id} className="flex flex-col border border-[#D9D9D9] rounded-lg bg-[#ffffff]"
+                                    onClick={() => { setIsEditing(true); setEditingGoalId(goal.id) }}
+                                >
+                                    {isEditing && editingGoalId === goal.id ? (
+                                        <div>
+                                            <form>
+                                                <input value={editContent} onChange={(e) => setEditContent(e.target.value)} />
+                                                <input type="file" accept="image/*" onChange={(e) => setEditImage(e.target.files?.[0] ?? null)} />
+                                                <input type="date" value={editTargetDate} onChange={(e) => setEditTargetDate(e.target.value)} />
+                                                <input type="text" value={editCategory} onChange={(e) => setEditCategory(e.target.value)} />
+                                            </form>
+                                        </div>
+                                    ) : (
+                                        <div
+                                            key={goal.id}
+                                            className="flex flex-col border border-[#D9D9D9] rounded-lg bg-[#ffffff]"
+                                        >
+                                        </div>
+                                    )}
+
+                                    <div className="relative h-[130px] overflow-hidden"
+                                    >
                                         <img className={`goal ${goal.is_completed ? "grayscale" : ""} rounded-t-lg border-t border-t-[#D9D9D9] 
                                             border-l border-l-[#bdbdbd] border-r border-r-[#D9D9D9] h-full w-full object-cover transition duration-500 group-hover:scale-105 `}
                                             src={goal.image_url} alt={goal.content}
-                                            // width={200}
-                                            // height={200}
                                         />
                                         {goal.is_completed && <span className="absolute top-2 right-2 px-2 py-1 text-xs
                                        text-[#808080] bg-[#ffffff] rounded-xl">DONE</span>}
@@ -70,10 +97,10 @@ export default async function HomeContent() {
                                         <div className="flex flex-row items-center gap-1">
                                             <h2 className={`goal ${goal.is_completed ? "line-through text-[#808080]" : ""} text-[16px] leading-tight`}> {goal.content} </h2>
                                         </div>
-                                            <div className="flex items-center justify-center gap-3">
-                                                <TopPriorityButton id={goal.id} is_top_priority={goal.is_top_priority} />
-                                                <CompletedButton id={goal.id} is_completed={goal.is_completed} />
-                                            </div>
+                                        <div className="flex items-center justify-center gap-3">
+                                            <TopPriorityButton id={goal.id} is_top_priority={goal.is_top_priority} />
+                                            <CompletedButton id={goal.id} is_completed={goal.is_completed} />
+                                        </div>
                                         <h3 className="self-start text-xs font-bold px-2 py-0.5 w-fit text-2sm bg-[#B0D1D4] text-[#47595C] rounded-lg"> {goal.category} </h3>
                                         {new Date(goal.created_at).toLocaleDateString("en-US", {
                                             month: "long",
@@ -81,7 +108,6 @@ export default async function HomeContent() {
                                             year: "numeric",
                                         })}
                                     </div>
-                                    {/* <Link href={`/goals/${goal.id}`}> {goal.dream} </Link> */}
                                 </div>
                             ))}
                         </div>

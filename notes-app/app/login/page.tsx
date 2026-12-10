@@ -40,23 +40,28 @@ export default function LoginPage() {
         <div className="flex min-h-screen items-center justify-center bg-[#efebe9] px-5 py-8">
             <form onSubmit={handleSubmit}
                 className="w-full max-w-[460px] rounded-[20px] border border-[#e6d3c1] bg-[#fffaf5] p-8 shadow-lg sm:p-11">
+
                 <div className="flex flex-col items-center justify-center">
                     <div className="flex flex-col items-center justify-center gap-5">
-                        <h1 className="text-xl font-bold">Welcome back!</h1>
-                        <h1>Log in to continue your journey.</h1>
-                        <div className="flex flex-col gap-2">
-                            <div className="flex items-center gap-2 relative">
-                                <label className="flex items-center gap-2 relative">
-                                    <Mail size={18}
-                                        className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500"
-                                    />
 
-                                    <input type="email" name="email" required
-                                        placeholder="Email Address"
-                                        className="w-full rounded-lg border py-3 pl-10 pr-12"
-                                    />
-                                </label>
-                            </div>
+                        <h1 className="text-xl font-bold text-[#734d3b]">Welcome back!</h1>
+                        <h1 className="font-semibold text-sm text-[#996851]">Log in to continue your journey.</h1>
+                        
+                        <div className="flex flex-col gap-2">
+                            <label className="flex items-center gap-2 relative">
+                                <Mail size={18}
+                                    className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500"
+                                />
+
+                                <input
+                                    type="email"
+                                    name="email"
+                                    required
+                                    placeholder="Email Address"
+                                    className="w-full rounded-lg border py-3 pl-10 pr-12"
+                                />
+                            </label>
+
                         </div>
 
                         <div className="flex flex-col gap-2">
@@ -84,7 +89,8 @@ export default function LoginPage() {
                             </div>
                         </div>
 
-                        <button type="submit"
+                        <button
+                            type="submit"
                             className="flex flex-row gap-2 w-full border py-3 pl-10 pr-12 cursor-pointer hover:bg-[#b08772] items-center justify-center px-4 text-2sm text-white bg-[#9c745f] rounded-full">
                             Log in
                             <ArrowRight size={18} />
@@ -104,7 +110,7 @@ export default function LoginPage() {
                         </div>
 
                         <div className="flex items-center gap-2">
-                            <span className="font-bold text-sm text-[#996851]">Don't have an account?</span>
+                            <span className="font-semibold text-sm text-[#996851]">Don't have an account?</span>
                             <span className="font-bold text-xl text-[#7CA39F]">
                                 <Link href="/register">Sign Up</Link>
                             </span>
